@@ -4,7 +4,7 @@ export const experience = [
     company: "SMC Technology Services (County of San Mateo)",
     position: "GIS Analyst Intern (Fellow II)",
     location: "Redwood City, CA",
-    startDate: "Feb 2026",
+    startDate: "Mar 2026",
     endDate: "Present",
     description: [
       "Contributing to ongoing development, expansion, and maintenance of deployed ESRI enterprise applications used internally by 80+ county departments and externally by residents, law enforcement, and partner agencies.",
@@ -21,8 +21,8 @@ export const experience = [
     company: "AJ Tutoring",
     position: "Computer Science & SAT Prep Tutor",
     location: "Menlo Park, CA",
-    startDate: "Nov 2024",
-    endDate: "Present",
+    startDate: "Nov 2025",
+    endDate: "June 2026",
     description: [
       "Providing one-on-one tutoring services to high school and early-college students in academic computer science (Java, Python, intro algorithms), AP Computer Science exam preparation, and SAT test prep.",
       "Have worked with approximately 10 students to date, all of whom have improved their measured exam scores over the course of tutoring.",

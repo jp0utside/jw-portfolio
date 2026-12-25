@@ -10,8 +10,8 @@ export const personalInfo = {
     backgroundImage: "/images/background.jpg",
     social: {
       github: "https://github.com/jp0utside",
-      linkedin: "https://www.linkedin.com/in/jake-warsaw-a0064927/",
-      website: "https://jpw-portfolio.vercel.app/" // Optional
+      linkedin: "https://www.linkedin.com/in/jakewarsaw",
+      website: "https://jakewarsaw.com" // Optional
     }
   };
   

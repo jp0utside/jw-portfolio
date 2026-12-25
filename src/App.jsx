@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { personalInfo } from './data/personal';
 import { education } from './data/education';
 import { experience } from './data/experience';
@@ -15,6 +15,18 @@ import { DarkModeProvider } from './contexts/DarkModeContext';
 import './App.css';
 
 function App() {
+  // /projects is rewritten to the home page (see vercel.json); jump to the section.
+  useEffect(() => {
+    if (window.location.pathname.replace(/\/+$/, '') !== '/projects') return;
+    const scrollToProjects = () => document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' });
+    scrollToProjects();
+    // Images above the section can shift layout as they load, so re-align once loaded.
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', scrollToProjects, { once: true });
+      return () => window.removeEventListener('load', scrollToProjects);
+    }
+  }, []);
+
   return (
     <DarkModeProvider>
       <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
