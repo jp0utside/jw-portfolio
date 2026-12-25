@@ -7,26 +7,26 @@ export const experience = [
     startDate: "Mar 2026",
     endDate: "Present",
     description: [
-      "Contributing to ongoing development, expansion, and maintenance of deployed ESRI enterprise applications used internally by 80+ county departments and externally by residents, law enforcement, and partner agencies.",
-      "Led design and development of a live mapping application for the San Mateo Local Agency Formation Commission (LAFCo); after positive stakeholder feedback on the initial release, currently building an expanded version with custom query/filter components for advanced spatial analysis.",
-      "Identified recurring AI pain points across county departments and enrolled in the county's AI pilot program, now working directly with the head of the Innovation Department on county-wide AI strategy.",
-      "Built a local agentic AI chatbot running entirely on on-premises hardware (Ollama, open-source 8B model) with multi-tool orchestration, hybrid retrieval (dense vector + BM25 with RRF fusion), sandbox-enforced file I/O, append-only audit logging, and source citation. After structured evaluations revealed reliability limits in the small model's orchestration, pivoted to dedicated RAG-driven search tools with content-based format detection across 9 document types, LLM-powered enrichment, dual-index storage, and a quantitative evaluation harness.",
-      "Developed a computer vision QA pipeline for high-resolution aerial orthoimagery, detecting cloud and shadow artifacts via multi-signal classical CV (HSV thresholding, gradient-magnitude analysis, connected-component filtering) and auditing tile seam misalignment. Findings export as ArcGIS-native Esri JSON layers for direct use by GIS analysts in ArcGIS Pro."
+      "Led quality review of the County's newest aerial imagery, tagging 50+ locations with critical flaws and verifying several on site.",
+      "Lead the move of 5+ departments off a retiring property information platform. Recommended a custom application when workarounds in ArcGIS Experience Builder outgrew the benefits, built it to preserve the workflows staff rely on, and currently collecting and prioritizing issues from their testing.",
+      "Designed, built, and delivered an interactive mapping application for the San Mateo Local Agency Formation Commission (LAFCo). After positive feedback on the first release, the commission asked for an expanded version with custom query and filter tools.",
+      "Proposed and built a 3D version of the County's campus map to improve legibility and overcome platform limitations; now in development, with a single search across buildings, departments, and services.",
+      "Rebuilt a broken GIS data pipeline after a server update, configuring an Entra application with correctly scoped Graph permissions to load spreadsheet data into the server behind a mapping application."
     ],
-    tech: ["Python", "ESRI ArcGIS", "Ollama", "ChromaDB", "BM25", "SQLite", "FastAPI", "OpenCV", "rasterio", "NumPy"],
+    tech: ["Python", "ESRI ArcGIS", "Ollama", "ChromaDB", "BM25", "SQLite", "FastAPI", "OpenCV", "rasterio", "NumPy", "ArcGIS Experience Builder", "Microsoft Entra", "Microsoft Graph"],
     logo: "/images/sanmateo-logo.png"
   },
   {
     id: 5,
     company: "AJ Tutoring",
-    position: "Computer Science & SAT Prep Tutor",
+    position: "Academic & Test Prep Tutor",
     location: "Menlo Park, CA",
     startDate: "Nov 2025",
     endDate: "June 2026",
     description: [
-      "Providing one-on-one tutoring services to high school and early-college students in academic computer science (Java, Python, intro algorithms), AP Computer Science exam preparation, and SAT test prep.",
-      "Have worked with approximately 10 students to date, all of whom have improved their measured exam scores over the course of tutoring.",
-      "Develop custom lesson plans based on each student's current level, target outcomes, and learning style."
+      "Provided one-on-one tutoring services to high school and early-college students in academic computer science (Java, Python, intro algorithms), AP Computer Science exam preparation, and SAT test prep.",
+      "Worked with 10+ students, all of whom improved their measured exam scores over the course of tutoring.",
+      "Developed custom lesson plans based on each student's current level, target outcomes, and learning style."
     ],
     tech: ["Java", "Python", "Teaching"],
     logo: null

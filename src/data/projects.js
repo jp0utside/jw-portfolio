@@ -1,22 +1,48 @@
 export const projects = [
   {
-    id: 8,
-    title: "HeadyAI",
-    description: "A RAG-powered recommendation engine that helps Grateful Dead fans find specific versions of songs and shows matching qualitative criteria.",
-    longDescription: "A hybrid agentic RAG system that helps live music fans find specific versions of songs and shows matching qualitative criteria like 'a weird, spacey Me & My Uncle.' The architecture uses a Haiku router to classify each query and dispatch to one of two paths: a direct path for empirical/structured queries (extract filters → SQL + vector search → synthesize) or an agentic path for qualitative queries (bounded Sonnet tool-use loop with search_shows, search_commentary, find_segue_runs, get_show_details, check_streaming_availability, and other tools). Three retrieval pipelines compose underneath: structured-first, semantic-first with multi-query + RRF + rerank via Cohere, and segue-graph traversal via recursive CTE over a song_transitions materialized view. The frontend streams results via SSE with inline citation markers post-processed into typed citation chips and recommendation cards. A parallel always-on catalog browser operates directly on structured tables without LLM involvement. Background Celery tasks opportunistically enrich sparse subjects with idempotent content-hash-based indexing and per-host rate-limit enforcement.",
-    tech: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "pgvector", "Claude API", "OpenAI API", "Cohere Rerank", "Redis", "Celery", "SSE"],
+    id: 16,
+    title: "Magic8",
+    description: "Tools that audit public-agency websites for likely accessibility problems and extract their pages and PDFs into clean content a person can review.",
+    longDescription: "Magic8 helps public agencies find accessibility problems on their websites and review the content behind them. Agency sites can hold more pages and PDFs than anyone can easily check by hand, so the audit tool does the first pass. It crawls the site, checks for things like poor color contrast, missing labels and broken keyboard order, and flags likely WCAG 2.1 AA problems. It never declares a site compliant. Instead, a reviewer confirms or rejects each finding against the captured evidence. A companion tool extracts pages and PDFs into clean, structured content and shows it beside the original, so a person can catch outdated or contradictory text. I used the tools to audit a county agency's public site, which led the agency to request a meeting on the findings.",
+    tech: ["Python", "Playwright", "axe-core", "pdfplumber", "FastAPI", "SQLAlchemy", "SQLite", "React", "TypeScript"],
     gallery: [],
-    github: "https://github.com/jp0utside/heady-ai",
+    github: null,
     live: null,
     featured: true,
-    category: "Agentic RAG System",
+    category: "Website Accessibility Audit & Content Extraction",
+    year: 2026
+  },
+  {
+    id: 17,
+    title: "Datum",
+    description: "An AI search tool that finds facts across a county's public board memos, datasets and map layers, and answers with citations.",
+    longDescription: "Datum searches San Mateo County's public data and answers questions that no single source answers alone. It began with the Board of Supervisors' public record, after coworkers described searching through thousands of documents to find a single fact with the existing search tool. It now searches 588,796 passages from 19,532 board matters and their attachments, and answers in a chat with citations to the source documents. I then extended it to the County's open tabular and map data, since much of the context behind those documents lives outside them. Six public sources are combined into one collection, and when nothing matches a question well, Datum says so instead of guessing. It is a personal prototype that uses only public data.",
+    tech: ["Python", "FastAPI", "SQLite FTS5", "NumPy", "AWS Bedrock", "BM25"],
+    gallery: [],
+    github: null,
+    live: null,
+    featured: true,
+    category: "AI Search Tool for Public Records",
+    year: 2026
+  },
+  {
+    id: 18,
+    title: "AccessGIS",
+    description: "A lab for testing ways to navigate a web map by keyboard, screen reader or switch, and measuring what each one costs in presses.",
+    longDescription: "AccessGIS is a lab for trying out and measuring accessible map designs. It grew out of an accessibility training for map makers, which stressed that an accessible map depends on the data it shows and the use it is built for, more than on a general checklist. The lab offers four ways to move around a web map without a pointer or without sight: reading the map as a grid, stepping between adjacent places with arrows, a list in which each item says where it lies from the one before, and the mapping SDK's own movable focus square as a baseline. Each works with a keyboard, two switches, or one switch with auto-scan. Spatial facts such as neighbors and containment are precomputed from public San Mateo County layers. A built-in benchmark counts the presses each design needs for nine fixed tasks; in the best case, one cross-county search fell from 362 presses to 5. It is a personal, exploratory project, not yet tested with real screen readers or switches.",
+    tech: ["TypeScript", "ArcGIS Maps SDK for JavaScript", "Vite", "Playwright"],
+    gallery: [],
+    github: null,
+    live: null,
+    featured: true,
+    category: "Accessible Map Navigation Lab",
     year: 2026
   },
   {
     id: 1,
     title: "S-BLE Seat Position Classifier",
-    description: "A multi-class ML classification system to predict bus passenger seat positions.",
-    longDescription: "This project was completed for my M.S. Capstone Project under Prof. Roberto Manduchi at UC Santa Cruz using the SBLE (Shuttle Bluetooth Low Energy) dataset. While a classifier of this sort could have many use cases, the primary one was to empower assistive technologies for differently abled individuals to expand the use of shuttle busses for all people. This dataset was collected by student volunteers riding shuttle busses equipped with two Bluetooth Low Energy beacons fixed to the front and back of different campus shuttle busses. Volunteers' mobile devices collected continuous RSSI readings from each beacon along with native device data while using a mobile interface to manually indicate when shuttle trips began, ended, and where they were seated. The resulting dataset showed a high degree of noise, and thus any classifier capable of determining where passengers were seated would need to be similarly complex. I developed a robust codebase to process the data in a way that I could use to build the classifier, including code for data parsing, visualization, feature engineering, and model training. I trained & tested several different types of machine learning classification models to perform this classification task, including Random Forest classifiers and several different Neural Network based models. Ultimately, I found a Long Short-Term Memory Network (LSTM) was best suited for this task, as its ability to make classifications based on dependencies over long periods of time proved it most useful in this context, obtaining an accuracy score of 72.3% — more than doubling the 35.93% accuracy of the baseline random classifier. Building this project helped further my knowledge of machine learning algorithms and deepen my insight into the theoretical possibilities and practical limitations of such models. While more research certainly needs to be done before systems like this can be effective in practice, the results I obtained certainly show great promise that the necessary improvements are in reach.",
+    description: "A machine learning model that predicts where a bus passenger is sitting from Bluetooth beacon signals, built for accessible transit.",
+    longDescription: "This classifier works out where a passenger is sitting on a bus from the Bluetooth signals their phone picks up. It was my M.S. capstone at UC Santa Cruz under Prof. Roberto Manduchi, and its purpose is assistive technology: opening up shuttle buses to riders of all abilities. Student volunteers rode campus shuttles fitted with two Bluetooth Low Energy beacons, one at the front and one at the back, while their phones recorded each beacon's signal strength and they marked where they sat. The readings were very noisy, so I built code to parse and visualize the data and engineer features, then trained and compared several models, including Random Forests and neural networks. A Long Short-Term Memory (LSTM) network, which learns from patterns over time, did best: 72.3% accuracy, about double the 35.93% of a random baseline. More research is needed before a system like this works in practice, but the results are promising.",
     tech: ["Python", "Pandas", "Scikit-Learn", "PyTorch", "Data Visualization"],
     gallery: [
       {
@@ -34,9 +60,22 @@ export const projects = [
     ],
     github: "https://github.com/jp0utside/SBLE_project",
     live: null,
-    featured: true,
+    featured: false,
     category: "Deep Learning Classifier",
     year: 2024
+  },
+  {
+    id: 8,
+    title: "HeadyAI",
+    description: "A recommendation engine that helps Grateful Dead fans find specific shows and versions of songs from a plain-language description.",
+    longDescription: "HeadyAI helps Grateful Dead fans find the live recordings they are looking for. Fans often want something a setlist can't tell them, like 'a weird, spacey Me & My Uncle,' and the long-standing fan forum for those questions was often down. You ask in plain language, and HeadyAI recommends specific shows and versions of songs, citing the source behind each suggestion. Behind it is a database of shows, songs and venues, plus commentary gathered from fan-community sources. A small, fast model reads each question and decides how to answer it: factual questions go straight to the database, and questions of taste go to a larger model that searches shows and commentary step by step, within a set limit. Answers stream onto the page as they are written, with recommendation cards and citations, and a catalog browser sits alongside that uses no AI at all.",
+    tech: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "pgvector", "Claude API", "OpenAI API", "Cohere Rerank", "Redis", "Celery", "SSE"],
+    gallery: [],
+    github: "https://github.com/jp0utside/heady-ai",
+    live: null,
+    featured: false,
+    category: "Agentic RAG System",
+    year: 2026
   },
   {
     id: 9,
@@ -95,7 +134,7 @@ export const projects = [
     title: "Muze: a Unified Music Library",
     description: "A unified iOS music player seamlessly integrating Spotify streaming with local audio libraries.",
     longDescription: "A unified iOS music player that seamlessly integrates Spotify streaming with personal local audio libraries into a single cohesive playback experience. The app uses Swift and SwiftUI for iOS 17+, with the Spotify iOS SDK for remote playback control, AVFoundation for local audio, NSMetadataQuery for iCloud file monitoring, and SwiftData for type-safe data persistence. The architecture features source-agnostic Track models enabling mixed-source playlists, UUID-based references for memory efficiency, and a service layer pattern for clean separation of concerns. Current features include full local audio playback with automatic iCloud sync, Spotify OAuth authentication with liked songs import, unified library browsing across both sources, mixed-source playlist creation with queue management, real-time metadata extraction from audio files, and persistent data storage. The Spotify integration required coordinating two separate Spotify APIs (App Remote + Web API) with a dual approach: attempting Web API playback first to avoid launching the Spotify app, falling back to App Remote authorization if no device is active, and polling the Web API at 500ms intervals for accurate playback position regardless of which method initiated playback. Planned enhancements include integrating additional streaming and file storage services, implementing background playback and lock screen controls, including artwork extraction and caching, and comprehensive UI/UX polish with animations and error handling.",
-    tech: ["Swift", "SwiftUI", "SwiftData", "AVFoundation", "Spotify iOS SDK", "Spotify Web API", "Cursor AI"],
+    tech: ["Swift", "SwiftUI", "SwiftData", "AVFoundation", "Spotify iOS SDK", "Spotify Web API"],
     gallery: [],
     github: "https://github.com/jp0utside/Muze",
     live: null,
@@ -130,19 +169,6 @@ export const projects = [
     year: 2025
   },
   {
-    id: 5,
-    title: "SetScrape",
-    description: "Original React Native prototype for browsing and downloading live music from Internet Archive — later rebuilt as TapeScrape in native Swift.",
-    longDescription: "The initial prototype for a mobile platform for discovering and downloading live music from Internet Archive's extensive live music collection. Built with microservices architecture: a browse service with intelligent caching, an aggregation service for grouping uploads by concert, a download manager with live progress tracking, and a main API service handling authentication and orchestration. The backend uses Python FastAPI with SQLite, and the frontend was built in React Native with TypeScript and WebSocket for real-time updates. This prototype validated the core concept and architecture before being rebuilt as TapeScrape using native Swift/SwiftUI for better performance, richer iOS integration, and a more polished user experience.",
-    tech: ["Python", "FastAPI", "React Native", "TypeScript", "SQLite", "HTTPX", "Cursor AI"],
-    gallery: [],
-    github: "https://github.com/jp0utside/SetScrape",
-    live: null,
-    featured: false,
-    category: "Full-Stack Mobile Application",
-    year: 2025
-  },
-  {
     id: 4,
     title: "BrowseNativeAI",
     description: "A browser extension for increasing site accessibility for all users.",
@@ -167,19 +193,6 @@ export const projects = [
     featured: false,
     category: "Full-Stack Web Application",
     year: 2023
-  },
-  {
-    id: 7,
-    title: "Personal Portfolio Website",
-    description: "A website showcasing my professional experience, projects, and technical skills.",
-    longDescription: "Built a modern, responsive, single-page comprehensive personal portfolio website using React and Vite for optimal performance. Features include an interactive experience section with sidebar navigation, a project gallery with lightbox functionality, a categorized skills section with color-coded technology chips, and an education timeline. The site utilizes TailwindCSS for modern styling, Lucide React for consistent iconography, and includes smooth animations and responsive design principles. Developed using Claude AI for high-level design andCursor AI for efficient development and implementation.",
-    tech: ["React", "Vite", "TailwindCSS", "JavaScript", "Cursor AI", "Claude AI"],
-    gallery: [],
-    github: "https://github.com/jp0utside/jw-portfolio",
-    live: "https://jpw-portfolio.vercel.app",
-    featured: false,
-    category: "Frontend Web Application",
-    year: 2025
   },
   {
     id: 14,

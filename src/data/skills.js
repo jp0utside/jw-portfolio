@@ -23,7 +23,7 @@ export const skills = {
     "Cloud & Dev Tools": [
       "AWS", "Amazon S3", "Vercel", "Heroku", "Docker",
       "GitHub", "ESRI ArcGIS Pro", "ESRI ArcGIS Online",
-      "Cursor AI", "Claude AI", "Figma"
+      "Figma"
     ]
   },
   technicalSkills: {
