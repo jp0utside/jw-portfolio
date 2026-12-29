@@ -8,7 +8,7 @@ export const experience = [
     endDate: "Present",
     description: [
       "Led quality review of the County's newest aerial imagery, tagging 50+ locations with critical flaws and verifying several on site.",
-      "Lead the move of 5+ departments off a retiring property information platform. Recommended a custom application when workarounds in ArcGIS Experience Builder outgrew the benefits, built it to preserve the workflows staff rely on, and currently collecting and prioritizing issues from their testing.",
+      "Lead the move of 5+ property information sites off a retiring platform. Recommended a custom application when workarounds in ArcGIS Experience Builder outgrew the benefits, built it to preserve the workflows staff rely on, and currently collecting and prioritizing issues from their testing.",
       "Designed, built, and delivered an interactive mapping application for the San Mateo Local Agency Formation Commission (LAFCo). After positive feedback on the first release, the commission asked for an expanded version with custom query and filter tools.",
       "Proposed and built a 3D version of the County's campus map to improve legibility and overcome platform limitations; now in development, with a single search across buildings, departments, and services.",
       "Rebuilt a broken GIS data pipeline after a server update, configuring an Entra application with correctly scoped Graph permissions to load spreadsheet data into the server behind a mapping application."
@@ -81,7 +81,7 @@ export const experience = [
     id: 4,
     company: "San Mateo County Attorney's Office",
     position: "Information Technology Intern",
-    location: "San Mateo, CA",
+    location: "Redwood City, CA",
     startDate: "June 2019",
     endDate: "Aug 2019",
     description: [
